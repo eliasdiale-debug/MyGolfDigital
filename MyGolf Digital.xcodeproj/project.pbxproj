@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		C76085C930C1ACF20039E165 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = C76085C830C1ACF20039E165 /* RevenueCat */; };
+		C76085CC30C1B6D30039E165 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C76085CB30C1B6D30039E165 /* StoreKit.framework */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		C7220D663062738200BBC15F /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,25 +32,12 @@
 		C7220D4F3062737E00BBC15F /* MyGolf Digital.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "MyGolf Digital.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		C7220D653062738200BBC15F /* MyGolf DigitalTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "MyGolf DigitalTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		C7220D6F3062738200BBC15F /* MyGolf DigitalUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "MyGolf DigitalUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		C76085CB30C1B6D30039E165 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		C7220D773062738300BBC15F /* Exceptions for "MyGolf Digital" folder in "MyGolf Digital" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-				"za.co.mygolf-digital.MyGolf-Digital 2026-09-29 19:36.59.665.xcappdata",
-			);
-			target = C7220D4E3062737E00BBC15F /* MyGolf Digital */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		C7220D513062737E00BBC15F /* MyGolf Digital */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				C7220D773062738300BBC15F /* Exceptions for "MyGolf Digital" folder in "MyGolf Digital" target */,
-			);
 			path = "MyGolf Digital";
 			sourceTree = "<group>";
 		};
@@ -66,6 +58,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C76085C930C1ACF20039E165 /* RevenueCat in Frameworks */,
+				C76085CC30C1B6D30039E165 /* StoreKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -92,6 +86,7 @@
 				C7220D513062737E00BBC15F /* MyGolf Digital */,
 				C7220D683062738200BBC15F /* MyGolf DigitalTests */,
 				C7220D723062738200BBC15F /* MyGolf DigitalUITests */,
+				C76085CA30C1B6D30039E165 /* Frameworks */,
 				C7220D503062737E00BBC15F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -104,6 +99,14 @@
 				C7220D6F3062738200BBC15F /* MyGolf DigitalUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		C76085CA30C1B6D30039E165 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				C76085CB30C1B6D30039E165 /* StoreKit.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -126,6 +129,7 @@
 			);
 			name = "MyGolf Digital";
 			packageProductDependencies = (
+				C76085C830C1ACF20039E165 /* RevenueCat */,
 			);
 			productName = "MyGolf Digital";
 			productReference = C7220D4F3062737E00BBC15F /* MyGolf Digital.app */;
@@ -209,6 +213,9 @@
 			);
 			mainGroup = C7220D463062737E00BBC15F;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C76085C730C1ACF20039E165 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C7220D503062737E00BBC15F /* Products */;
 			projectDirPath = "";
@@ -288,9 +295,8 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = "MyGolf Digital/MyGolf Digital.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 33;
+				CURRENT_PROJECT_VERSION = 34;
 				DEVELOPMENT_TEAM = XLLS7YY99H;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "MyGolf Digital/Info.plist";
@@ -310,7 +316,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "co.za.mygolf-digital.app";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -324,9 +330,8 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = "MyGolf Digital/MyGolf Digital.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 33;
+				CURRENT_PROJECT_VERSION = 34;
 				DEVELOPMENT_TEAM = XLLS7YY99H;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "MyGolf Digital/Info.plist";
@@ -346,7 +351,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "co.za.mygolf-digital.app";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -588,6 +593,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		C76085C730C1ACF20039E165 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RevenueCat/purchases-ios-spm.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.107.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C76085C830C1ACF20039E165 /* RevenueCat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C76085C730C1ACF20039E165 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
+			productName = RevenueCat;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = C7220D473062737E00BBC15F /* Project object */;
 }

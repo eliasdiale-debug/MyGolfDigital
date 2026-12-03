@@ -35,9 +35,22 @@
 		C76085CB30C1B6D30039E165 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		C760860F30C1C28A0039E165 /* Exceptions for "MyGolf Digital" folder in "MyGolf Digital" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = C7220D4E3062737E00BBC15F /* MyGolf Digital */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		C7220D513062737E00BBC15F /* MyGolf Digital */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				C760860F30C1C28A0039E165 /* Exceptions for "MyGolf Digital" folder in "MyGolf Digital" target */,
+			);
 			path = "MyGolf Digital";
 			sourceTree = "<group>";
 		};

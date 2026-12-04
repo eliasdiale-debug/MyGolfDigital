@@ -1,6 +1,7 @@
 import UIKit
 import WebKit
 import SwiftData
+import RevenueCat
 
 // MARK: - External Link Handler
 class ExternalLinkHandler: NSObject, WKScriptMessageHandler {
@@ -154,7 +155,7 @@ class RequestSyncHandler: NSObject, WKScriptMessageHandler {
     }
 }
 
-// MARK: - Request Push Permission Handler ← ADDED
+// MARK: - Request Push Permission Handler
 class RequestPushPermissionHandler: NSObject, WKScriptMessageHandler {
     func userContentController(_ userContentController: WKUserContentController,
                                didReceive message: WKScriptMessage) {
@@ -168,6 +169,72 @@ class RequestPushPermissionHandler: NSObject, WKScriptMessageHandler {
     }
 }
 
+// MARK: - RevenueCat Billing Handler
+final class RevenueCatHandler: NSObject, WKScriptMessageHandlerWithReply {
+    private let entitlementId = "mygolf_digital_premium"
+
+    func userContentController(
+        _ userContentController: WKUserContentController,
+        didReceive message: WKScriptMessage,
+        replyHandler: @escaping (Any?, String?) -> Void
+    ) {
+        guard let dict = message.body as? [String: Any],
+              let action = dict["action"] as? String else {
+            replyHandler(["ok": false, "error": "Invalid billing payload"], nil)
+            return
+        }
+
+        Task { @MainActor in
+            do {
+                if let appUserId = dict["appUserId"] as? String, !appUserId.isEmpty {
+                    _ = try await Purchases.shared.logIn(appUserId)
+                }
+
+                switch action {
+                case "status":
+                    let info = try await Purchases.shared.customerInfo()
+                    let active = info.entitlements[self.entitlementId]?.isActive == true
+                    replyHandler(["ok": true, "isPremium": active], nil)
+
+                case "restore":
+                    let info = try await Purchases.shared.restorePurchases()
+                    let active = info.entitlements[self.entitlementId]?.isActive == true
+                    replyHandler(["ok": true, "isPremium": active], nil)
+
+                case "purchase":
+                    let offerings = try await Purchases.shared.offerings()
+                    guard let currentOffering = offerings.current else {
+                        replyHandler(["ok": false, "error": "No current RevenueCat offering configured"], nil)
+                        return
+                    }
+                    let requestedPkgId = dict["packageId"] as? String
+                    let packageToBuy = currentOffering.availablePackages.first(where: { $0.identifier == requestedPkgId })
+                        ?? currentOffering.availablePackages.first
+
+                    guard let pkg = packageToBuy else {
+                        replyHandler(["ok": false, "error": "No packages available in current offering"], nil)
+                        return
+                    }
+
+                    let result = try await Purchases.shared.purchase(package: pkg)
+                    let active = result.customerInfo.entitlements[self.entitlementId]?.isActive == true
+                    replyHandler([
+                        "ok": !result.userCancelled,
+                        "cancelled": result.userCancelled,
+                        "isPremium": active
+                    ], nil)
+
+                default:
+                    replyHandler(["ok": false, "error": "Unsupported action: \(action)"], nil)
+                }
+            } catch {
+                Diagnostics.shared.log("RevenueCat \(action) error: \(error.localizedDescription)")
+                replyHandler(["ok": false, "error": error.localizedDescription], nil)
+            }
+        }
+    }
+}
+
 // MARK: - Main View Controller
 class ViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate, UIGestureRecognizerDelegate {
 
@@ -178,7 +245,8 @@ class ViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKDo
     var offlineScoreHandler: OfflineScoreHandler?
     var cacheGameHandler: CacheGameHandler?
     var requestSyncHandler: RequestSyncHandler?
-    var requestPushPermissionHandler: RequestPushPermissionHandler?  // ← ADDED
+    var requestPushPermissionHandler: RequestPushPermissionHandler?
+    var revenueCatHandler: RevenueCatHandler?
     var loadingIndicator: UIActivityIndicatorView!
 
     override func viewDidLoad() {
@@ -219,19 +287,26 @@ class ViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKDo
         cacheGameHandler = CacheGameHandler()
         config.userContentController.add(cacheGameHandler!, name: "cacheGame")
 
+        revenueCatHandler = RevenueCatHandler()
+        config.userContentController.addScriptMessageHandler(
+            revenueCatHandler!,
+            contentWorld: .page,
+            name: "revenueCatBilling"
+        )
+
         webView = WKWebView(frame: view.bounds, configuration: config)
         webView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         webView.navigationDelegate = self
         webView.uiDelegate = self
 
         SyncEngine.shared.webView = webView
-        PushManager.shared.attach(to: webView)  // ← ADDED
+        PushManager.shared.attach(to: webView)
 
         requestSyncHandler = RequestSyncHandler(webView: webView)
         config.userContentController.add(requestSyncHandler!, name: "requestSync")
 
-        requestPushPermissionHandler = RequestPushPermissionHandler()  // ← ADDED
-        config.userContentController.add(requestPushPermissionHandler!, name: "requestPushPermission")  // ← ADDED
+        requestPushPermissionHandler = RequestPushPermissionHandler()
+        config.userContentController.add(requestPushPermissionHandler!, name: "requestPushPermission")
 
         let nativeOfflineJS = """
         (function() {
@@ -257,6 +332,27 @@ class ViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKDo
               }
             }
           };
+
+          if (handlers.revenueCatBilling) {
+            var billing = handlers.revenueCatBilling;
+            window.nativePurchases = {
+              available: true,
+              purchase: function(options) {
+                var payload = Object.assign({ action: "purchase" }, options || {});
+                return billing.postMessage(payload);
+              },
+              restore: function(appUserId) {
+                return billing.postMessage({ action: "restore", appUserId: appUserId || null });
+              },
+              getStatus: function(appUserId) {
+                return billing.postMessage({ action: "status", appUserId: appUserId || null });
+              }
+            };
+
+            window.Capacitor = window.Capacitor || {};
+            window.Capacitor.getPlatform = function() { return "ios"; };
+            window.Capacitor.isNativePlatform = function() { return true; };
+          }
         })();
         """
         let script = WKUserScript(
@@ -266,7 +362,7 @@ class ViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKDo
         )
         config.userContentController.addUserScript(script)
 
-        Diagnostics.shared.log("nativeOffline WKUserScript added")
+        Diagnostics.shared.log("nativeOffline & nativePurchases WKUserScript added")
 
         SyncEngine.shared.emitProgress = { [weak self] current, total in
             let js = "window.dispatchEvent(new CustomEvent('nativeSyncProgress', { detail: { current: \(current), total: \(total) } }))"

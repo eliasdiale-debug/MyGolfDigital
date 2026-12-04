@@ -1,5 +1,6 @@
 import UIKit
 import UserNotifications
+import RevenueCat
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -8,6 +9,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
+        #if DEBUG
+        Purchases.logLevel = .debug
+        #endif
+        Purchases.configure(withAPIKey: "appl_mtOpkjWaXmqePHDYBrYqKCmnbEl")
+
         UNUserNotificationCenter.current().delegate = self
 
         // Cold start from a notification tap: iOS passes the notification

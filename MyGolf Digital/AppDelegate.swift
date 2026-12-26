@@ -16,6 +16,54 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
         UNUserNotificationCenter.current().delegate = self
 
+        _ = PhoneWatchSyncManager.shared
+
+        PhoneWatchSyncManager.shared.onWatchScoreUpdate = { hole, playerId, score in
+            Diagnostics.shared.log(
+                "Watch score update -> Hole \(hole), playerId=\(playerId.map(String.init) ?? "self"): \(score)"
+            )
+
+            Task { @MainActor in
+                let lastGameId = UserDefaults.standard.integer(forKey: "mgd_watch_last_game_id")
+                guard lastGameId > 0,
+                      let game = try? OfflineScoreStore.shared.cachedGame(gameId: lastGameId) else {
+                    Diagnostics.shared.log("Watch score skipped: no cached game for gameId=\(lastGameId)")
+                    return
+                }
+
+                let actorMemberId = game.fourballMemberIds.first ?? 0
+                let targetMemberId = (playerId ?? 0) > 0 ? (playerId ?? actorMemberId) : actorMemberId
+
+                guard actorMemberId > 0,
+                      targetMemberId > 0,
+                      let pairingId = Self.firstPairingId(from: game.myPairingsJSON) else {
+                    Diagnostics.shared.log("Watch score skipped: missing actorMemberId or pairingId for game=\(lastGameId)")
+                    return
+                }
+
+                let row = OfflineScore(
+                    pairingId: pairingId,
+                    adhocGameId: game.gameId,
+                    memberId: targetMemberId,
+                    actorMemberId: actorMemberId,
+                    fourballMemberIds: game.fourballMemberIds,
+                    holeNumber: hole,
+                    strokes: score,
+                    isLady: false,
+                    guestId: nil
+                )
+
+                do {
+                    try OfflineScoreStore.shared.enqueue(row)
+                    Diagnostics.shared.log(
+                        "Watch score enqueued game=\(game.gameId) pairing=\(pairingId) hole=\(hole) memberId=\(targetMemberId) strokes=\(score)"
+                    )
+                } catch {
+                    Diagnostics.shared.log("Watch score enqueue FAIL: \(error)")
+                }
+            }
+        }
+
         // Cold start from a notification tap: iOS passes the notification
         // payload in launchOptions. Forward it to PushManager so the deep
         // link is loaded once the WebView is ready. PushManager buffers the
@@ -27,6 +75,18 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         }
 
         return true
+    }
+
+    private static func firstPairingId(from myPairingsJSON: String) -> Int? {
+        guard let data = myPairingsJSON.data(using: .utf8),
+              let array = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]],
+              let first = array.first else {
+            return nil
+        }
+        if let id = first["pairingId"] as? Int { return id }
+        if let id = first["pairing_id"] as? Int { return id }
+        if let id = first["id"] as? Int { return id }
+        return nil
     }
 
     // MARK: - URL handling (mygolfdigital:// scheme)

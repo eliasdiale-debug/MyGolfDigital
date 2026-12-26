@@ -11,42 +11,64 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
 
+    // MARK: - Scene lifecycle
 
-    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-        // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
-        // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
-        // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
-        guard let _ = (scene as? UIWindowScene) else { return }
+    func scene(
+        _ scene: UIScene,
+        willConnectTo session: UISceneSession,
+        options connectionOptions: UIScene.ConnectionOptions
+    ) {
+        // If using a storyboard, UIKit automatically initialises and attaches `window`
+        // to the supplied UIWindowScene. Nothing else is required here.
+        guard scene is UIWindowScene else { return }
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {
-        // Called as the scene is being released by the system.
-        // This occurs shortly after the scene enters the background, or when its session is discarded.
-        // Release any resources associated with this scene that can be re-created the next time the scene connects.
-        // The scene may re-connect later, as its session was not necessarily discarded (see `application:didDiscardSceneSessions` instead).
+        // Called when the scene is released by the system.
     }
 
     func sceneDidBecomeActive(_ scene: UIScene) {
-        // Called when the scene has moved from an inactive state to an active state.
-        // Use this method to restart any tasks that were paused (or not yet started) when the scene was inactive.
+        // Restart any tasks that were paused (or not yet started) while the scene was inactive.
+        // If you ever need to refresh Watch state on foreground, this is a good place.
+        // PhoneWatchSyncManager.shared.forceContextPush()  // uncomment if you add that method
     }
 
     func sceneWillResignActive(_ scene: UIScene) {
-        // Called when the scene will move from an active state to an inactive state.
-        // This may occur due to temporary interruptions (ex. an incoming phone call).
+        // Called when the scene is about to move to an inactive state.
+        // e.g. an incoming phone call, or the user swiping up to go to the app switcher.
     }
 
     func sceneWillEnterForeground(_ scene: UIScene) {
-        // Called as the scene transitions from the background to the foreground.
-        // Use this method to undo the changes made on entering the background.
+        // Undo any changes made when entering the background.
+        // If your WCSession delegate needs a nudge on foreground, you can call:
+        // _ = PhoneWatchSyncManager.shared
     }
 
     func sceneDidEnterBackground(_ scene: UIScene) {
-        // Called as the scene transitions from the foreground to the background.
-        // Use this method to save data, release shared resources, and store enough scene-specific state information
-        // to restore the scene back to its current state.
+        // Save any state that can be restored the next time the scene connects.
+        // If your OfflineScoreStore or SyncEngine needs to flush on background, do it here.
     }
 
+    // MARK: - URL handling
 
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        // Handle deep links, e.g. mygolf-digital:// or universal links.
+        guard let url = URLContexts.first?.url else { return }
+        // Forward into the WebView if needed:
+        // if let webView = (window?.rootViewController as? ViewController)?.webView {
+        //     webView.load(URLRequest(url: url))
+        // }
+        _ = url
+    }
+
+    func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
+        // Handle universal links / Handoff.
+        guard userActivity.activityType == NSUserActivityTypeBrowsingWeb,
+              let url = userActivity.webpageURL else { return }
+        // Forward into the WebView if needed:
+        // if let webView = (window?.rootViewController as? ViewController)?.webView {
+        //     webView.load(URLRequest(url: url))
+        // }
+        _ = url
+    }
 }
-

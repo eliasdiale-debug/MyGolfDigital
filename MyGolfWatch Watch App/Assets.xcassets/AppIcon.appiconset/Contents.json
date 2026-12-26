@@ -1,0 +1,14 @@
+{
+  "images" : [
+    {
+      "filename" : "mygolf_icon_transparent_1024x1024_highres.png",
+      "idiom" : "universal",
+      "platform" : "watchos",
+      "size" : "1024x1024"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

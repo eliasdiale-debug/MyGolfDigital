@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		C76085C930C1ACF20039E165 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = C76085C830C1ACF20039E165 /* RevenueCat */; };
 		C76085CC30C1B6D30039E165 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C76085CB30C1B6D30039E165 /* StoreKit.framework */; };
+		C78F784C30DEAFD700ACF382 /* MyGolfWatch Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = C794D84330DA3DAA007FF55F /* MyGolfWatch Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -26,13 +27,56 @@
 			remoteGlobalIDString = C7220D4E3062737E00BBC15F;
 			remoteInfo = "MyGolf Digital";
 		};
+		C78F784A30DEAFC700ACF382 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C7220D473062737E00BBC15F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C794D84230DA3DAA007FF55F;
+			remoteInfo = "MyGolfWatch Watch App";
+		};
+		C794D85030DA3DAE007FF55F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C7220D473062737E00BBC15F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C794D84230DA3DAA007FF55F;
+			remoteInfo = "MyGolfWatch Watch App";
+		};
+		C794D85A30DA3DAE007FF55F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C7220D473062737E00BBC15F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C794D84230DA3DAA007FF55F;
+			remoteInfo = "MyGolfWatch Watch App";
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C794D86430DA3DAE007FF55F /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Watch;
+			dstSubfolderSpec = 1;
+			files = (
+				C78F784C30DEAFD700ACF382 /* MyGolfWatch Watch App.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		C7220D4F3062737E00BBC15F /* MyGolf Digital.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "MyGolf Digital.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		C7220D653062738200BBC15F /* MyGolf DigitalTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "MyGolf DigitalTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		C7220D6F3062738200BBC15F /* MyGolf DigitalUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "MyGolf DigitalUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		C76085CB30C1B6D30039E165 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
+		C794D84330DA3DAA007FF55F /* MyGolfWatch Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "MyGolfWatch Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		C794D84F30DA3DAE007FF55F /* MyGolfWatch Watch AppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "MyGolfWatch Watch AppTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		C794D85930DA3DAE007FF55F /* MyGolfWatch Watch AppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "MyGolfWatch Watch AppUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		C7FCCD9A30DEF7E700BBF4C4 /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS11.5.sdk/System/Library/Frameworks/MapKit.framework; sourceTree = DEVELOPER_DIR; };
+		C7FCCD9D30DEFBA100BBF4C4 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS11.5.sdk/System/Library/Frameworks/SwiftUI.framework; sourceTree = DEVELOPER_DIR; };
+		C7FCCD9F30DEFBAD00BBF4C4 /* Combine.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Combine.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS11.5.sdk/System/Library/Frameworks/Combine.framework; sourceTree = DEVELOPER_DIR; };
+		C7FCCDA130DEFBBB00BBF4C4 /* WatchConnectivity.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WatchConnectivity.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS11.5.sdk/System/Library/Frameworks/WatchConnectivity.framework; sourceTree = DEVELOPER_DIR; };
+		C7FCCDA330DEFBCA00BBF4C4 /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS11.5.sdk/System/Library/Frameworks/CoreLocation.framework; sourceTree = DEVELOPER_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -64,6 +108,21 @@
 			path = "MyGolf DigitalUITests";
 			sourceTree = "<group>";
 		};
+		C794D84430DA3DAA007FF55F /* MyGolfWatch Watch App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "MyGolfWatch Watch App";
+			sourceTree = "<group>";
+		};
+		C794D85230DA3DAE007FF55F /* MyGolfWatch Watch AppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "MyGolfWatch Watch AppTests";
+			sourceTree = "<group>";
+		};
+		C794D85C30DA3DAE007FF55F /* MyGolfWatch Watch AppUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "MyGolfWatch Watch AppUITests";
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -90,6 +149,27 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C794D84030DA3DAA007FF55F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C794D84C30DA3DAE007FF55F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C794D85630DA3DAE007FF55F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -99,6 +179,9 @@
 				C7220D513062737E00BBC15F /* MyGolf Digital */,
 				C7220D683062738200BBC15F /* MyGolf DigitalTests */,
 				C7220D723062738200BBC15F /* MyGolf DigitalUITests */,
+				C794D84430DA3DAA007FF55F /* MyGolfWatch Watch App */,
+				C794D85230DA3DAE007FF55F /* MyGolfWatch Watch AppTests */,
+				C794D85C30DA3DAE007FF55F /* MyGolfWatch Watch AppUITests */,
 				C76085CA30C1B6D30039E165 /* Frameworks */,
 				C7220D503062737E00BBC15F /* Products */,
 			);
@@ -110,6 +193,9 @@
 				C7220D4F3062737E00BBC15F /* MyGolf Digital.app */,
 				C7220D653062738200BBC15F /* MyGolf DigitalTests.xctest */,
 				C7220D6F3062738200BBC15F /* MyGolf DigitalUITests.xctest */,
+				C794D84330DA3DAA007FF55F /* MyGolfWatch Watch App.app */,
+				C794D84F30DA3DAE007FF55F /* MyGolfWatch Watch AppTests.xctest */,
+				C794D85930DA3DAE007FF55F /* MyGolfWatch Watch AppUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -117,6 +203,11 @@
 		C76085CA30C1B6D30039E165 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				C7FCCDA330DEFBCA00BBF4C4 /* CoreLocation.framework */,
+				C7FCCDA130DEFBBB00BBF4C4 /* WatchConnectivity.framework */,
+				C7FCCD9F30DEFBAD00BBF4C4 /* Combine.framework */,
+				C7FCCD9D30DEFBA100BBF4C4 /* SwiftUI.framework */,
+				C7FCCD9A30DEF7E700BBF4C4 /* MapKit.framework */,
 				C76085CB30C1B6D30039E165 /* StoreKit.framework */,
 			);
 			name = Frameworks;
@@ -132,10 +223,12 @@
 				C7220D4B3062737E00BBC15F /* Sources */,
 				C7220D4C3062737E00BBC15F /* Frameworks */,
 				C7220D4D3062737E00BBC15F /* Resources */,
+				C794D86430DA3DAE007FF55F /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				C78F784B30DEAFC700ACF382 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				C7220D513062737E00BBC15F /* MyGolf Digital */,
@@ -194,6 +287,74 @@
 			productReference = C7220D6F3062738200BBC15F /* MyGolf DigitalUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		C794D84230DA3DAA007FF55F /* MyGolfWatch Watch App */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C794D86B30DA3DAE007FF55F /* Build configuration list for PBXNativeTarget "MyGolfWatch Watch App" */;
+			buildPhases = (
+				C794D83F30DA3DAA007FF55F /* Sources */,
+				C794D84030DA3DAA007FF55F /* Frameworks */,
+				C794D84130DA3DAA007FF55F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C794D84430DA3DAA007FF55F /* MyGolfWatch Watch App */,
+			);
+			name = "MyGolfWatch Watch App";
+			packageProductDependencies = (
+			);
+			productName = "MyGolfWatch Watch App";
+			productReference = C794D84330DA3DAA007FF55F /* MyGolfWatch Watch App.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C794D84E30DA3DAE007FF55F /* MyGolfWatch Watch AppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C794D86C30DA3DAE007FF55F /* Build configuration list for PBXNativeTarget "MyGolfWatch Watch AppTests" */;
+			buildPhases = (
+				C794D84B30DA3DAE007FF55F /* Sources */,
+				C794D84C30DA3DAE007FF55F /* Frameworks */,
+				C794D84D30DA3DAE007FF55F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C794D85130DA3DAE007FF55F /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C794D85230DA3DAE007FF55F /* MyGolfWatch Watch AppTests */,
+			);
+			name = "MyGolfWatch Watch AppTests";
+			packageProductDependencies = (
+			);
+			productName = "MyGolfWatch Watch AppTests";
+			productReference = C794D84F30DA3DAE007FF55F /* MyGolfWatch Watch AppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		C794D85830DA3DAE007FF55F /* MyGolfWatch Watch AppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C794D86D30DA3DAE007FF55F /* Build configuration list for PBXNativeTarget "MyGolfWatch Watch AppUITests" */;
+			buildPhases = (
+				C794D85530DA3DAE007FF55F /* Sources */,
+				C794D85630DA3DAE007FF55F /* Frameworks */,
+				C794D85730DA3DAE007FF55F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C794D85B30DA3DAE007FF55F /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C794D85C30DA3DAE007FF55F /* MyGolfWatch Watch AppUITests */,
+			);
+			name = "MyGolfWatch Watch AppUITests";
+			packageProductDependencies = (
+			);
+			productName = "MyGolfWatch Watch AppUITests";
+			productReference = C794D85930DA3DAE007FF55F /* MyGolfWatch Watch AppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -214,6 +375,17 @@
 					C7220D6E3062738200BBC15F = {
 						CreatedOnToolsVersion = 16.4;
 						TestTargetID = C7220D4E3062737E00BBC15F;
+					};
+					C794D84230DA3DAA007FF55F = {
+						CreatedOnToolsVersion = 16.4;
+					};
+					C794D84E30DA3DAE007FF55F = {
+						CreatedOnToolsVersion = 16.4;
+						TestTargetID = C794D84230DA3DAA007FF55F;
+					};
+					C794D85830DA3DAE007FF55F = {
+						CreatedOnToolsVersion = 16.4;
+						TestTargetID = C794D84230DA3DAA007FF55F;
 					};
 				};
 			};
@@ -237,6 +409,9 @@
 				C7220D4E3062737E00BBC15F /* MyGolf Digital */,
 				C7220D643062738200BBC15F /* MyGolf DigitalTests */,
 				C7220D6E3062738200BBC15F /* MyGolf DigitalUITests */,
+				C794D84230DA3DAA007FF55F /* MyGolfWatch Watch App */,
+				C794D84E30DA3DAE007FF55F /* MyGolfWatch Watch AppTests */,
+				C794D85830DA3DAE007FF55F /* MyGolfWatch Watch AppUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -257,6 +432,27 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		C7220D6D3062738200BBC15F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C794D84130DA3DAA007FF55F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C794D84D30DA3DAE007FF55F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C794D85730DA3DAE007FF55F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -287,6 +483,27 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C794D83F30DA3DAA007FF55F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C794D84B30DA3DAE007FF55F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C794D85530DA3DAE007FF55F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -300,6 +517,21 @@
 			target = C7220D4E3062737E00BBC15F /* MyGolf Digital */;
 			targetProxy = C7220D703062738200BBC15F /* PBXContainerItemProxy */;
 		};
+		C78F784B30DEAFC700ACF382 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C794D84230DA3DAA007FF55F /* MyGolfWatch Watch App */;
+			targetProxy = C78F784A30DEAFC700ACF382 /* PBXContainerItemProxy */;
+		};
+		C794D85130DA3DAE007FF55F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C794D84230DA3DAA007FF55F /* MyGolfWatch Watch App */;
+			targetProxy = C794D85030DA3DAE007FF55F /* PBXContainerItemProxy */;
+		};
+		C794D85B30DA3DAE007FF55F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C794D84230DA3DAA007FF55F /* MyGolfWatch Watch App */;
+			targetProxy = C794D85A30DA3DAE007FF55F /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
@@ -309,7 +541,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 38;
+				CURRENT_PROJECT_VERSION = 40;
 				DEVELOPMENT_TEAM = XLLS7YY99H;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "MyGolf Digital/Info.plist";
@@ -335,6 +567,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				WATCHOS_DEPLOYMENT_TARGET = 10.6;
 			};
 			name = Debug;
 		};
@@ -344,7 +577,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 38;
+				CURRENT_PROJECT_VERSION = 40;
 				DEVELOPMENT_TEAM = XLLS7YY99H;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "MyGolf Digital/Info.plist";
@@ -370,6 +603,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				WATCHOS_DEPLOYMENT_TARGET = 10.6;
 			};
 			name = Release;
 		};
@@ -566,6 +800,152 @@
 			};
 			name = Release;
 		};
+		C794D86530DA3DAE007FF55F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_SKIP_APP_STORE_DEPLOYMENT = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = XLLS7YY99H;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "MyGolfWatch-Watch-App-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = MyGolfWatch;
+				INFOPLIST_KEY_LSApplicationCategoryType = "";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Used to calculate Front, Center, and Back distances to the green.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "co.za.mygolf-digital.app";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "co.za.mygolf-digital.app.watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_SKIP_AUTOLINKING_ALL_FRAMEWORKS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.5;
+			};
+			name = Debug;
+		};
+		C794D86630DA3DAE007FF55F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_SKIP_APP_STORE_DEPLOYMENT = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = XLLS7YY99H;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "MyGolfWatch-Watch-App-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = MyGolfWatch;
+				INFOPLIST_KEY_LSApplicationCategoryType = "";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Used to calculate Front, Center, and Back distances to the green.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "co.za.mygolf-digital.app";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "co.za.mygolf-digital.app.watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_SKIP_AUTOLINKING_ALL_FRAMEWORKS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.5;
+			};
+			name = Release;
+		};
+		C794D86730DA3DAE007FF55F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = XLLS7YY99H;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "za.co.mygolf-digital.MyGolfWatch-Watch-AppTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MyGolfWatch Watch App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MyGolfWatch Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 11.5;
+			};
+			name = Debug;
+		};
+		C794D86830DA3DAE007FF55F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = XLLS7YY99H;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "za.co.mygolf-digital.MyGolfWatch-Watch-AppTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MyGolfWatch Watch App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MyGolfWatch Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 11.5;
+			};
+			name = Release;
+		};
+		C794D86930DA3DAE007FF55F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = XLLS7YY99H;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "za.co.mygolf-digital.MyGolfWatch-Watch-AppUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = "MyGolfWatch Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 11.5;
+			};
+			name = Debug;
+		};
+		C794D86A30DA3DAE007FF55F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = XLLS7YY99H;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "za.co.mygolf-digital.MyGolfWatch-Watch-AppUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = "MyGolfWatch Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 11.5;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -601,6 +981,33 @@
 			buildConfigurations = (
 				C7220D813062738300BBC15F /* Debug */,
 				C7220D823062738300BBC15F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C794D86B30DA3DAE007FF55F /* Build configuration list for PBXNativeTarget "MyGolfWatch Watch App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C794D86530DA3DAE007FF55F /* Debug */,
+				C794D86630DA3DAE007FF55F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C794D86C30DA3DAE007FF55F /* Build configuration list for PBXNativeTarget "MyGolfWatch Watch AppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C794D86730DA3DAE007FF55F /* Debug */,
+				C794D86830DA3DAE007FF55F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C794D86D30DA3DAE007FF55F /* Build configuration list for PBXNativeTarget "MyGolfWatch Watch AppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C794D86930DA3DAE007FF55F /* Debug */,
+				C794D86A30DA3DAE007FF55F /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

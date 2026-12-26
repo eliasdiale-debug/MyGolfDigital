@@ -184,7 +184,7 @@ final class GolfWatchManager: NSObject, ObservableObject, CLLocationManagerDeleg
         NotificationCenter.default.addObserver(
             self,
             selector: #selector(handleForeground),
-            name: WKExtension.applicationDidBecomeActiveNotification,
+            name: WKApplication.didBecomeActiveNotification,
             object: nil
         )
     }
